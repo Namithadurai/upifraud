@@ -1,0 +1,6 @@
+bit.ly
+tinyurl
+qrco.de
+t.co
+goo.gl
+cutt.ly

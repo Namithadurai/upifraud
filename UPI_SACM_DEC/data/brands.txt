@@ -1,0 +1,8 @@
+paytm
+gpay
+phonepe
+amazon
+flipkart
+sbi
+icici
+hdfc

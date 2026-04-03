@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fraud Intelligence System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-top:8px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.result-safe{
+    color:#4ade80;
+    font-weight:bold;
+}
+
+.result-fraud{
+    color:#f87171;
+    font-weight:bold;
+}
+
+.risk-meter{
+    height:20px;
+    background:#334155;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.risk-fill{
+    height:100%;
+    text-align:center;
+    color:black;
+    font-size:12px;
+    font-weight:bold;
+}
+ul{
+    padding-left:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🛡 Fraud Intelligence System</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="card">
+<h3>📩 Message / Link Analysis</h3>
+<textarea name="message" rows="4" placeholder="Paste message, phishing link, or payment request"></textarea>
+</div>
+
+<div class="card">
+<h3>📷 Upload QR Code</h3>
+<input type="file" name="qrfile">
+</div>
+
+<div class="card">
+<h3>💳 Upload Payment Screenshot</h3>
+<input type="file" name="payment_ss">
+</div>
+
+<button type="submit">Analyze Risk</button>
+
+</form>
+
+{% if result %}
+<div class="card">
+<h2 class="{{ 'result-fraud' if result=='Fraud Warning' else 'result-safe' }}">
+{{ result }}
+</h2>
+
+<h3>Risk Score: {{ risk }}%</h3>
+
+<div class="risk-meter">
+<div class="risk-fill"
+     style="width:{{risk}}%;
+     background:
+     {% if risk < 30 %}#4ade80
+     {% elif risk < 60 %}#facc15
+     {% else %}#f87171
+     {% endif %};">
+{{risk}}%
+</div>
+</div>
+
+{% if warnings %}
+<h3>⚠ Alerts</h3>
+<ul>
+{% for w in warnings %}
+<li>{{ w }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if phishing %}
+<h3>🔍 Phishing Indicators</h3>
+<ul>
+{% for p in phishing %}
+<li>{{ p }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if qr_data %}
+<h3>📷 QR Decoded Data</h3>
+<p>{{ qr_data }}</p>
+{% endif %}
+
+{% if upi_id %}
+<h3>💳 UPI Detected</h3>
+<p>{{ upi_id }}</p>
+{% endif %}
+
+</div>
+{% endif %}
+
+{% if screenshot_result %}
+<div class="card">
+<h2>💳 Payment Screenshot Analysis</h2>
+
+<p><b>Status:</b> {{ screenshot_result }}</p>
+<p><b>Risk:</b> {{ screenshot_risk }}%</p>
+
+<div class="risk-meter">
+<div class="risk-fill"
+     style="width:{{screenshot_risk}}%;
+     background:
+     {% if screenshot_risk < 30 %}#4ade80
+     {% elif screenshot_risk < 60 %}#facc15
+     {% else %}#f87171
+     {% endif %};">
+{{screenshot_risk}}%
+</div>
+</div>
+
+<ul>
+{% for r in screenshot_reasons %}
+<li>{{ r }}</li>
+{% endfor %}
+</ul>
+
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>
